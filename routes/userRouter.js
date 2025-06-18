@@ -47,6 +47,10 @@ router.get('/', (req, res) => {
 res.redirect('/home');
 });
 
+// get error page 
+
+
+
 router.get('/pageNotFound',userController.pageNotFound)
 router.get('/home', userController.loadHomePage);
 router.get("/signup", userController.loadSignUp);

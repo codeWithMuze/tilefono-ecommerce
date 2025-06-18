@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+ document.addEventListener("DOMContentLoaded", function () {
     // Theme Toggle Functionality
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;

@@ -41,10 +41,6 @@ const adminLogin = async (req, res) => {
 
 const loadDashboard = async (req, res) => {
     try {
-      if (!req.session.admin) {
-        return res.redirect('/admin/login');
-      }
-  
       const { fromDate, toDate, page = 1, limit = 10, timeFilter = 'all' } = req.query;
       const skip = (page - 1) * limit;
   

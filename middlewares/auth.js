@@ -40,20 +40,19 @@
     };
     
 
-    const adminAuth=(req,res,next)=>{
-        User.findOne({isAdmin:true})
-        .then(data=>{
-            if(data){
-                next()
-            }else{
-                res.redirect('/admin/login')
+    const adminAuth = (req, res, next) => {
+        try {
+            if (!req.session.admin) {
+                return res.redirect('/admin/login');
             }
-        })
-        .catch(error=>{
-            console.log('Error in admin auth middleware')
-            res.status(500).send('Internal server error')
-        })
-    }
+            next(); 
+        } catch (error) {
+            console.log('Error in admin auth middleware:', error);
+            res.status(500).send('Internal server error');
+        }
+    };
+    
+    
 
     module.exports={
         adminAuth,userAuth

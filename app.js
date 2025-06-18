@@ -33,12 +33,12 @@ app.use(session({
         }
   }));
 
-
+// initialize passport
 app.use(passport.initialize())
 app.use(passport.session())
 
 
-
+// Middleware for dont store cache in browser
 app.use((req,res,next)=>{
     res.set('cache-control','no-store')
     next()
@@ -48,6 +48,8 @@ app.use((req, res, next) => {
     res.locals.user = req.session.user || null;
     next();
 });
+
+
 
 app.set('view engine','ejs')
 const viewDirectories = [
@@ -69,7 +71,10 @@ app.use("/",userRouter)
 app.use('/admin',adminRouter)
 
 
+app.use((req, res, next) => {
+  res.status(404).render('page-404'); 
 
+});
 
 
 const PORT = process.env.PORT || 3000;

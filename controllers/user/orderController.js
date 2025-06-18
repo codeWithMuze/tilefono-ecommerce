@@ -3,7 +3,6 @@ const Cart = require('../../models/cartSchema');
 const Product = require('../../models/productSchema');
 const User = require('../../models/userSchema');
 const Address = require('../../models/addressSchema');
-const shippingConfig = require('../../config/shipping');
 const Razorpay = require('razorpay');
 const razorpayConfig = require('../../config/razorpay');
 const crypto = require('crypto');

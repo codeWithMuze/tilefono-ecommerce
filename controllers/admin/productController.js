@@ -109,9 +109,8 @@ const getAllProducts = async (req, res) => {
         
         const category = await Category.find({isListed: true});
         const brand = await Brand.find({isBlocked: false});
-        const totalProduct = await Product.countDocuments(); 
-
-       
+        const totalProduct = await Product.countDocuments();
+        
         
         if (category && brand) {
             res.render("products", {
@@ -123,6 +122,7 @@ const getAllProducts = async (req, res) => {
                 search: search,
                 pageTitle: "Products",
                 totalProduct:totalProduct,
+
 
             });
         } else {

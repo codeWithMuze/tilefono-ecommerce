@@ -804,7 +804,7 @@ const loadProductDetail = async (req, res) => {
     const product = await Product.findById(productId).populate("category");
 
     if (!product) {
-      return res.status(404).render('404', { message: "Product not found" });
+      return res.status(404).render('page-404', { message: "Product not found" });
     }
 
 
